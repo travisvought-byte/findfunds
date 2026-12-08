@@ -15,7 +15,7 @@ import qrcode
 import qrcode.image.svg
 
 from ffconfig import (BASE_URL, DOWNLOADS_URL, BRAND_HTML, CURRENT_SEASON, FIND_BINGO_OHIO, GIVING_TUESDAY, GOATCOUNTER,
-                  GOATCOUNTER_PREFIX, INDEXNOW_KEY, KINDS, MONTHS_LONG, ONLINE_RAFFLE_SALES_ALLOWED, ORG_TYPES,
+                  INDEXNOW_KEY, KINDS, MONTHS_LONG, ONLINE_RAFFLE_SALES_ALLOWED, ORG_TYPES,
                   SITE_NAME, SUBMIT_EMAIL, TYPES, VHG, county_slug, date_list, date_span, e, is_current, long_date,
                   phone_display, phone_href, time_range)
 
@@ -172,7 +172,7 @@ def page(*, title, description, path, depth, body, jsonld=None, scripts=""):
 <p><a href="{r}data/">Open data (CC BY 4.0)</a> · <a href="{r}about/#privacy">Privacy</a> · <a href="{r}add/">Report a change</a></p>
 </div>
 </footer>
-<script>window.goatcounter={{path:function(p){{return '{GOATCOUNTER_PREFIX}'+p}}}};</script>
+<script>window.goatcounter={{path:function(p){{return '/'+location.hostname.replace(/^www\./,'')+p}}}};</script>
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 {scripts}
 </body>

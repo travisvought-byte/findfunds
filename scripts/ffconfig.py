@@ -9,7 +9,7 @@ SITE_NAME = "Ohio Community Events"
 BRAND_HTML = "Ohio <b>Community Events</b>"
 # Where the site is served. GitHub Pages' default address until a domain is pointed here.
 BASE_URL = os.environ.get("FF_BASE_URL", "https://www.vethomeguard.org/fundraisers")
-GOATCOUNTER_PREFIX = "/fundraisers"
+# Visit counts go to the shared dashboard under the site name, e.g. /vethomeguard.org/fundraisers/events/... (scripts/build.py).
 # The site is served from vethomeguard.org/fundraisers. Wix caps a whole site at 20 MiB, so the full data
 # downloads stay on the GitHub Pages copy of this build (docs/), and the sync to vethomeguard leaves them out.
 DOWNLOADS_URL = os.environ.get("FF_DOWNLOADS_URL", "https://travisvought-byte.github.io/findfunds/data")
