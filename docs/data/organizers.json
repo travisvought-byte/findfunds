@@ -27621,6 +27621,25 @@
   "slug": "morrow-county-agricultural-society-mount-gilead"
  },
  {
+  "name": "American Legion Post 710 Marengo Memorial",
+  "type": "legion",
+  "number": "710",
+  "address": "",
+  "city": "Marengo",
+  "county": "Morrow",
+  "state": "OH",
+  "zip": "",
+  "phone": "",
+  "website": "",
+  "events_url": "",
+  "hosts": [],
+  "source": "American Legion Department of Ohio 2026-2027 Cleared List (posts by district)",
+  "source_url": "https://www.ohiolegion.com/wp-content/uploads/2026-2027-Cleared-List.pdf",
+  "checked_on": "2026-11-27",
+  "trust": "official_list",
+  "slug": "american-legion-post-710-marengo-memorial-marengo"
+ },
+ {
   "name": "American Legion Post 754 E.B. Rinehart",
   "type": "legion",
   "number": "754",
