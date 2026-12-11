@@ -25,6 +25,10 @@ EVENTS = json.loads((ROOT / "data" / "events.json").read_text())
 ZIPS = json.loads((ROOT / "data" / "ohio-zips.json").read_text())
 SERIES = json.loads((ROOT / "data" / "series.json").read_text())
 ORGS = json.loads((ROOT / "data" / "organizers.json").read_text())
+# data/hidden-listings.json: kept in the data, left off every page and download
+HIDDEN = {s for h in json.loads((ROOT / "data" / "hidden-listings.json").read_text())["hidden"]
+          if h.get("hidden", True) for s in h.get("slugs", [])}
+ORGS = [o for o in ORGS if o.get("slug") not in HIDDEN]
 ORG_BY_SLUG = {o["slug"]: o for o in ORGS}
 COUNTIES = sorted({x["venue"]["county"] for x in EVENTS + SERIES if x["venue"]["county"]} | {o["county"] for o in ORGS if o["county"]})
 VENDOR_MAPS = "https://github.com/travisvought-byte"

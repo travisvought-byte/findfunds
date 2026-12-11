@@ -1,0 +1,12 @@
+{
+  "about": "Organizers kept in data/organizers.json with every field, but left off every page, map, list and download that scripts/build.py makes. To show one again, delete its entry here (or set \"hidden\": false) and rebuild with python3 scripts/build.py. Owner's call (Travis Vought).",
+  "hidden": [
+    {
+      "hidden": true,
+      "name": "American Legion Post 710 Marengo Memorial",
+      "slugs": ["american-legion-post-710-marengo-memorial-marengo"],
+      "since": "2026-12-11",
+      "note": "Hidden on the owner's word, December 11, 2026. Not removed: the record stays in data/organizers.json and seed/directory/organizers_posts.csv."
+    }
+  ]
+}
