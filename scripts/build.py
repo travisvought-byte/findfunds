@@ -14,10 +14,10 @@ from pathlib import Path
 import qrcode
 import qrcode.image.svg
 
-from ffconfig import (BASE_URL, DOWNLOADS_URL, BRAND_HTML, CURRENT_SEASON, FIND_BINGO_OHIO, GIVING_TUESDAY, GOATCOUNTER,
+from ffconfig import (BASE_URL, DOWNLOADS_URL, BRAND_HTML, CURRENT_SEASON, FIND_BINGO_OHIO, GOATCOUNTER,
                   INDEXNOW_KEY, KINDS, MONTHS_LONG, ONLINE_RAFFLE_SALES_ALLOWED, ORG_TYPES,
                   SITE_NAME, SUBMIT_EMAIL, TYPES, VHG, county_slug, date_list, date_span, e, is_current, long_date,
-                  phone_display, phone_href, time_range)
+                  phone_display, phone_href, time_range, VHG_DONATE)
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -172,7 +172,7 @@ def page(*, title, description, path, depth, body, jsonld=None, scripts=""):
 <footer class="foot">
 <div class="wrap">
 <p>{SITE_NAME} is a free community service of <a href="{VHG}">Veteran Home Guardians</a>, an Ohio 501(c)(3). Listings are free. We never take money for the groups listed here: every gift goes straight to the group through its own link or at the door.</p>
-<p>Looking for bingo? <a href="{FIND_BINGO_OHIO}">Find Bingo in Ohio</a>. Support our nursing-home visits: <a href="{GIVING_TUESDAY}">Give to VHG on Giving Tuesday</a>.</p>
+<p>Looking for bingo? <a href="{FIND_BINGO_OHIO}">Find Bingo in Ohio</a>. Support our nursing-home visits: <a href="{VHG_DONATE}">Give to VHG</a>.</p>
 <p><a href="{r}data/">Open data (CC BY 4.0)</a> · <a href="{r}about/#privacy">Privacy</a> · <a href="{r}add/">Report a change</a></p>
 </div>
 </footer>

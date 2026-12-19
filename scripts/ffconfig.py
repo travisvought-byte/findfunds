@@ -20,7 +20,7 @@ CURRENT_SEASON = "Lent 2027"
 ASH_WEDNESDAY = "2027-02-10"
 SUBMIT_EMAIL = "travis@vethomeguard.org"
 GOATCOUNTER = "https://vhg-guide.goatcounter.com/count"
-GIVING_TUESDAY = "https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated"
+VHG_DONATE = "https://www.vethomeguard.org/donate.html"
 VHG = "https://www.vethomeguard.org/"
 FIND_BINGO_OHIO = "https://www.findbingo.org/ohio/"
 # Ohio law allows raffle tickets to be sold in person only (HB 476 would change this; not law as of Nov 2026).
