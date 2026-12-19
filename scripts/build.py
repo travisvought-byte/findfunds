@@ -196,9 +196,9 @@ def schedule_lines(rec):
     dates = date_list(rec.get("dates", []))
     if is_current(rec):
         return dates, times, ""
-    season = rec.get("season", "last year")
-    note = f"These are {e(season)} dates from the {e(rec['source'])}. {e(CURRENT_SEASON)} dates aren't posted yet, so call before you go."
-    return f"{e(dates)} (last year)", times, note
+    # Owner direction, December 19, 2026: passed dates come off the pages, not left up marked as passed.
+    note = f"{e(CURRENT_SEASON)} dates aren't posted yet, so call before you go."
+    return f"{e(CURRENT_SEASON)} dates not posted yet", times, note
 
 
 def card(rec, depth):
@@ -377,6 +377,12 @@ def series_when(s):
     return text, last
 
 
+def usual_month(s):
+    """'Usually in September', from the month of last year's first date, for a listing with no timing text."""
+    ds = s.get("last_dates") or []
+    return f"Usually in {MONTHS_LONG[int(ds[0][5:7]) - 1]}" if ds else ""
+
+
 def series_month(s):
     ds = s["next_dates"] or s["last_dates"]
     return int(ds[0][5:7]) if ds else 0
@@ -400,11 +406,10 @@ def series_item(s, depth, show_county=True):
     r = up(depth)
     v = s["venue"]
     when, last = series_when(s)
-    when_html = f"{e(when)} (last year)" if last else e(when)
+    # Last year's dates have passed, so only the usual timing shows until this year's dates are posted.
+    when_html = "" if last else e(when)
     if not when_html:
-        when_html = e(s["timing"]) or "Dates not posted yet"
-    elif s["timing"] and last:
-        when_html = f"{e(cap(s['timing']))}. {when_html}"
+        when_html = e(cap(s["timing"])) if s["timing"] else (e(usual_month(s)) or "Dates not posted yet")
     text = f"{s['name']} {v['city']} {v['county']}".lower()
     place = f"{e(v['city'])}, {e(v['county'])} County" if show_county else e(v["city"])
     return f"""<li class="item" data-county="{e(v['county'])}" data-month="{series_month(s)}" data-kind="{e(s['kind'])}" data-text="{e(text)}">
@@ -439,8 +444,10 @@ def series_page(s):
     rows = []
     if s["timing"]:
         rows.append(("calendar", "Usually", e(cap(s["timing"]))))
-    if when:
-        rows.append(("calendar", "Last year" if last else "Dates", e(when)))
+    elif last and usual_month(s):
+        rows.append(("calendar", "Usually", e(usual_month(s))))
+    if when and not last:
+        rows.append(("calendar", "Dates", e(when)))
     times = time_range(s["start_time"], s["end_time"])
     if times:
         rows.append(("clock", "Times", e(times)))
@@ -465,7 +472,7 @@ def series_page(s):
              else f"From {src}, checked {checked}. Not yet confirmed by the organizer.")
     note = ""
     if last:
-        note = f'<p class="note big">{icon("info")}<span>This year\'s dates aren\'t posted yet. The dates shown are last year\'s, so check with the organizer before you go.</span></p>'
+        note = f'<p class="note big">{icon("info")}<span>This year\'s dates aren\'t posted yet, so check with the organizer before you go.</span></p>'
     body = f"""<div class="wrap narrow event">
 <p class="crumbs"><a href="{r}">Home</a> › <a href="{r}{k['path']}/">{e(k['plural'])}</a> › <a href="{r}ohio/{county_slug(v['county'])}/">{e(v['county'])} County</a></p>
 <h1>{e(s['name'])}</h1>
@@ -522,7 +529,7 @@ def events_index():
     kinds = [k for k in KINDS if any(s["kind"] == k for s in SERIES)]
     body = f"""<div class="wrap">
 <h1>{icon("calendar")}<span>Ohio community events</span></h1>
-<p class="lead">Fairs, festivals, fish fries, parades, holiday events and more, by county and month. Most dates shown are last year's, since organizers post the coming year's dates in the spring; each listing says which.</p>
+<p class="lead">Fairs, festivals, fish fries, parades, holiday events and more, by county and month. Organizers post the coming year's dates in the spring; until then each listing shows when it usually happens.</p>
 {filter_form(1, kinds)}
 <p>Fish fries with ZIP code search are on the <a href="../fish-fries/">fish fry page</a>.</p>
 {grouped_by_month(SERIES, 1)}
@@ -543,7 +550,7 @@ def kind_page(kind):
     body = f"""<div class="wrap">
 <p class="crumbs"><a href="../">Home</a> › <a href="../events/">Events</a></p>
 <h1>{icon(k['icon'])}<span>Ohio {e(k['plural'].lower())}</span></h1>
-<p class="lead">{e(intro)} Dates marked "last year" are last year's schedule; check with the organizer before you go.</p>
+<p class="lead">{e(intro)} Until this year's dates are posted, each listing shows when it usually happens; check with the organizer before you go.</p>
 {filter_form(1, [kind], preset_kind=kind)}
 {grouped_by_month(items, 1)}
 </div>"""
@@ -560,7 +567,7 @@ def fish_page():
     body = f"""<div class="wrap">
 <p class="crumbs"><a href="../">Home</a> › <a href="../events/">Events</a></p>
 <h1>{icon(t['icon'])}<span>Ohio fish fries</span></h1>
-<p class="lead">Lent 2027 runs from Ash Wednesday, February 10, to Easter, March 28. Most fish fries are on Fridays. Listings showing 2026 dates are last year's schedule; call before you go.</p>
+<p class="lead">Lent 2027 runs from Ash Wednesday, February 10, to Easter, March 28. Most fish fries are on Fridays. Until this year's dates are posted, call before you go.</p>
 {finder_box(1)}
 {listing_section(fish_events, 1)}
 <section aria-labelledby="more-fish-h">
@@ -672,7 +679,7 @@ def county_hub(county):
     body = f"""<div class="wrap">
 <p class="crumbs"><a href="{r}">Home</a> › <a href="{r}organizers/">Counties</a> › {e(county)} County</p>
 <h1>Community events in {e(county)} County, Ohio</h1>
-<p class="lead">Fairs, festivals, fish fries and more in {e(county)} County, and the posts, parishes, libraries and other groups that run them. Dates marked "last year" are last year's schedule; check before you go.</p>
+<p class="lead">Fairs, festivals, fish fries and more in {e(county)} County, and the posts, parishes, libraries and other groups that run them. Until this year's dates are posted, each listing shows when it usually happens; check before you go.</p>
 {"".join(sections)}
 <p>Don't see your event or group? <a href="{r}add/">Add it for free</a>.</p>
 </div>"""
@@ -705,7 +712,7 @@ def home_page():
 <div class="wrap">
 <section class="lent" aria-labelledby="lent-h">
 <h2 id="lent-h">{icon("fish")}<span>Lenten fish fries</span></h2>
-<p>Lent 2027 starts on Ash Wednesday, February 10. Parishes and posts usually post their fish fry dates in January. Until then, each listing shows last year's schedule so you know who holds one. <a href="fish-fries/">Find a fish fry by ZIP code</a>.</p>
+<p>Lent 2027 starts on Ash Wednesday, February 10. Parishes and posts usually post their fish fry dates in January. Until then, each listing shows who holds one. <a href="fish-fries/">Find a fish fry by ZIP code</a>.</p>
 </section>
 <section aria-labelledby="county-h">
 <h2 id="county-h">{icon("pin")}<span>Everything in your county</span></h2>
@@ -768,7 +775,7 @@ def about_page():
 <li>Organizers' own sites. A listing says whether it was checked there or only on someone else's list.</li>
 <li>Anyone can send an event or a correction. We check each one before it goes up.</li>
 </ul>
-<p>Every listing shows its source and the date we last checked it. Listings we haven't rechecked in six months get checked again. Most dates shown in the off-season are last year's, and the listing says so.</p>
+<p>Every listing shows its source and the date we last checked it. Listings we haven't rechecked in six months get checked again. In the off-season, before organizers post new dates, listings show when the event usually happens.</p>
 <h2>Money</h2>
 <p>Listings are free. We never collect or hold money for anyone. Ohio allows raffle and 50/50 tickets to be sold in person only, so we never link to online raffle ticket sales.</p>
 <h2>Related guides</h2>
